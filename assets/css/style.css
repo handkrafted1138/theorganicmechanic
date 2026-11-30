@@ -23,6 +23,7 @@
   --gap: 1.25rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --cm-banner-h: 0px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -87,7 +88,7 @@ body::before {
 /* Header */
 .site-header {
   position: sticky;
-  top: 0;
+  top: var(--cm-banner-h);
   z-index: 40;
   height: var(--header-h);
   display: flex;
@@ -255,8 +256,8 @@ body::before {
 /* Hero */
 .hero {
   position: relative;
-  min-height: calc(100svh - var(--header-h));
-  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h) - var(--cm-banner-h));
+  min-height: calc(100vh - var(--header-h) - var(--cm-banner-h));
   display: grid;
   place-items: end start;
   overflow: hidden;
@@ -685,7 +686,7 @@ textarea { min-height: 8rem; resize: vertical; }
   .menu-toggle { display: inline-flex; }
   .nav {
     position: fixed;
-    inset: var(--header-h) 0 auto 0;
+    inset: calc(var(--header-h) + var(--cm-banner-h)) 0 auto 0;
     background: rgba(10,10,10,0.96);
     border-bottom: 1px solid var(--line);
     display: none;
@@ -951,4 +952,210 @@ textarea { min-height: 8rem; resize: vertical; }
   background: var(--gold-dim);
   color: var(--ivory) !important;
   outline: none;
+}
+
+
+/* Cyber Monday 2026 promo — remove this block (and --cm-banner-h) after the sale */
+.cm-banner {
+  position: sticky;
+  top: 0;
+  z-index: 42;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(136, 234, 226, 0.14), rgba(196, 164, 106, 0.1) 50%, rgba(136, 234, 226, 0.14)),
+    #0b0d12;
+  border-bottom: 1px solid rgba(136, 234, 226, 0.38);
+  box-shadow:
+    0 0 28px rgba(136, 234, 226, 0.14),
+    0 8px 22px rgba(0, 0, 0, 0.35);
+}
+.cm-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(136, 234, 226, 0.18), rgba(224, 196, 138, 0.16), transparent);
+  opacity: 0.55;
+  animation: cm-sheen 5.5s linear infinite;
+}
+@keyframes cm-sheen {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.cm-banner-inner {
+  position: relative;
+  width: min(var(--max), calc(100% - 1.5rem));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.42rem 0;
+  text-align: center;
+}
+.cm-banner-msg {
+  margin: 0;
+  color: var(--ivory);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.45;
+}
+.cm-kicker {
+  color: var(--teal);
+  text-shadow: 0 0 14px rgba(136, 234, 226, 0.55);
+}
+.cm-off {
+  color: var(--gold-bright);
+  text-shadow: 0 0 12px rgba(196, 164, 106, 0.45);
+}
+.cm-sep {
+  color: var(--teal);
+  opacity: 0.7;
+  margin: 0 0.35rem;
+}
+.cm-banner .cm-code {
+  color: var(--gold-bright);
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(196, 164, 106, 0.4);
+}
+.cm-banner-share,
+.cm-banner-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(136, 234, 226, 0.55);
+  background: rgba(136, 234, 226, 0.12);
+  color: var(--teal);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(136, 234, 226, 0.18);
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
+}
+.cm-banner-share:hover,
+.cm-banner-share:focus-visible,
+.cm-banner-copy:hover,
+.cm-banner-copy:focus-visible {
+  background: var(--teal);
+  color: #042523;
+  border-color: var(--teal);
+  transform: translateY(-1px);
+  outline: none;
+}
+.cm-banner-share:focus-visible,
+.cm-banner-copy:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.cm-banner-share[hidden],
+.cm-banner-copy[hidden],
+.cm-locked-msg[hidden],
+.cm-unlocked-msg[hidden] {
+  display: none !important;
+}
+.cm-banner-share .share-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: currentColor;
+}
+.cm-banner-copy {
+  border-color: rgba(196, 164, 106, 0.65);
+  background: rgba(196, 164, 106, 0.16);
+  color: var(--gold-bright);
+  box-shadow: 0 0 16px rgba(196, 164, 106, 0.18);
+}
+.cm-banner-copy:hover,
+.cm-banner-copy:focus-visible {
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: #1a140c;
+  border-color: var(--gold);
+}
+
+.cm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(6, 6, 8, 0.72);
+  backdrop-filter: blur(8px) saturate(1.15);
+  -webkit-backdrop-filter: blur(8px) saturate(1.15);
+}
+.cm-modal[hidden] { display: none; }
+.cm-modal-card {
+  position: relative;
+  width: min(28rem, 100%);
+  padding: 1.7rem 1.5rem 1.4rem;
+  background:
+    linear-gradient(180deg, rgba(136, 234, 226, 0.08), transparent 40%),
+    var(--bg-card);
+  border: 1px solid rgba(136, 234, 226, 0.4);
+  border-radius: 1.15rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(136, 234, 226, 0.12);
+  text-align: center;
+}
+.cm-modal-card h2 {
+  margin: 0 0 0.7rem;
+  padding: 0 1.6rem;
+  font-size: 1.85rem;
+  color: var(--ivory);
+}
+.cm-modal-card p {
+  margin: 0 0 1.2rem;
+  color: var(--ivory-dim);
+}
+.cm-modal-card .cm-code {
+  display: inline-block;
+  margin: 0.15rem 0.15rem 0;
+  color: var(--gold-bright);
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-size: 1.02rem;
+}
+.cm-modal-close {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ivory-mute);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.cm-modal-close:hover,
+.cm-modal-close:focus-visible {
+  color: var(--ivory);
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+body.cm-modal-open { overflow: hidden; }
+
+@media (max-width: 700px) {
+  .cm-banner-msg { font-size: 0.64rem; letter-spacing: 0.1em; }
+  .cm-banner-share, .cm-banner-copy { padding: 0.4rem 0.8rem; }
+  .cm-modal { align-items: flex-end; padding: 0.8rem; }
+  .cm-modal-card { width: 100%; border-radius: 1.15rem 1.15rem 0.6rem 0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-banner::before { animation: none; }
 }

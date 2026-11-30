@@ -166,6 +166,162 @@
   }
 
 
+
+  /* Cyber Monday 2026 — honor-system share-to-unlock (expires 2026-11-30 23:59:59 ET).
+     After the sale, delete this block, the unlock calls in the share handlers below,
+     and the matching .cm-banner / .cm-modal CSS in assets/css/style.css. */
+  const CM_EXPIRES = Date.parse("2026-11-30T23:59:59-05:00");
+  const CM_KEY = "om.cm2026.unlocked";
+  const cmNow = () => (typeof window.__omNow === "number" ? window.__omNow : Date.now());
+  const cmIsLive = () => cmNow() <= CM_EXPIRES;
+  const cmCode = () => atob("R0lWRUxPVkVHRVRMT1ZF");
+  const SHARE_ICON = '<svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5 7.8 7.7a1 1 0 0 0 1.4 1.4L11 7.3V15a1 1 0 1 0 2 0V7.3l1.8 1.8a1 1 0 1 0 1.4-1.4L12 3.5z"/><path d="M6 13.5a1 1 0 0 0-1 1V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3.5a1 1 0 1 0-2 0V18H7v-3.5a1 1 0 0 0-1-1z"/></svg>';
+
+  let cmBanner = null;
+  let cmModal = null;
+  let cmReturnFocus = null;
+  let cmLive = cmIsLive();
+
+  const cmReadUnlocked = () => {
+    try { return localStorage.getItem(CM_KEY) === "1"; } catch (_) { return false; }
+  };
+  const cmWriteUnlocked = () => {
+    try { localStorage.setItem(CM_KEY, "1"); } catch (_) { /* private mode */ }
+  };
+
+  const cmSetBannerHeight = () => {
+    const h = cmBanner && cmBanner.isConnected ? cmBanner.getBoundingClientRect().height : 0;
+    document.documentElement.style.setProperty("--cm-banner-h", `${h}px`);
+  };
+
+  const cmFillCodes = () => {
+    const code = cmCode();
+    document.querySelectorAll(".cm-code").forEach((el) => { el.textContent = code; });
+  };
+
+  const cmSyncBanner = () => {
+    if (!cmBanner) return;
+    const unlocked = cmReadUnlocked();
+    const lockedMsg = cmBanner.querySelector(".cm-locked-msg");
+    const unlockedMsg = cmBanner.querySelector(".cm-unlocked-msg");
+    const shareBtn = cmBanner.querySelector(".cm-banner-share");
+    const copyBtn = cmBanner.querySelector(".cm-banner-copy");
+    if (lockedMsg) lockedMsg.hidden = unlocked;
+    if (unlockedMsg) unlockedMsg.hidden = !unlocked;
+    if (shareBtn) shareBtn.hidden = unlocked;
+    if (copyBtn) copyBtn.hidden = !unlocked;
+    if (unlocked) cmFillCodes();
+    requestAnimationFrame(cmSetBannerHeight);
+  };
+
+  const cmCloseModal = () => {
+    if (!cmModal || cmModal.hidden) return;
+    cmModal.hidden = true;
+    document.body.classList.remove("cm-modal-open");
+    cmReturnFocus?.focus?.();
+    cmReturnFocus = null;
+  };
+
+  const cmShowModal = () => {
+    if (!cmModal || !cmLive) return;
+    cmFillCodes();
+    cmModal.hidden = false;
+    document.body.classList.add("cm-modal-open");
+    cmModal.querySelector(".cm-copy")?.focus();
+  };
+
+  const cmCopyCode = async (btn) => {
+    const ok = await copyLink(cmCode());
+    if (btn) {
+      const prev = btn.dataset.label || btn.textContent;
+      btn.dataset.label = prev;
+      btn.textContent = ok ? "Copied!" : "Copy failed";
+      window.setTimeout(() => { btn.textContent = btn.dataset.label; }, 2000);
+    }
+    return ok;
+  };
+
+  const cmTeardown = () => {
+    cmLive = false;
+    cmCloseModal();
+    cmModal?.remove();
+    cmBanner?.remove();
+    cmModal = null;
+    cmBanner = null;
+    document.body.classList.remove("has-cm-banner", "cm-modal-open");
+    document.documentElement.style.setProperty("--cm-banner-h", "0px");
+  };
+
+  const onShareSuccess = () => {
+    if (!cmLive || !cmIsLive()) return;
+    cmWriteUnlocked();
+    cmSyncBanner();
+    cmShowModal();
+  };
+
+  const cmInit = () => {
+    if (!cmIsLive()) return;
+    cmLive = true;
+    document.body.classList.add("has-cm-banner");
+
+    const banner = document.createElement("div");
+    banner.className = "cm-banner";
+    banner.setAttribute("role", "region");
+    banner.setAttribute("aria-label", "Cyber Monday offer");
+    banner.innerHTML = `
+      <div class="cm-banner-inner">
+        <p class="cm-banner-msg">
+          <span class="cm-kicker">Cyber Monday</span><span class="cm-sep" aria-hidden="true">•</span><span class="cm-off">50% off everything</span><span class="cm-sep" aria-hidden="true">•</span><span class="cm-locked-msg">Share any piece to unlock your code</span><span class="cm-unlocked-msg" hidden>Your code: <strong class="cm-code"></strong></span>
+        </p>
+        <button type="button" class="cm-banner-share" data-share data-share-url="https://theorganicmechanic.shop/" data-share-title="the Organic Mechanic — Hand Krafted Art" data-share-image="https://theorganicmechanic.shop/assets/images/brand/og-default.jpg" aria-label="Share the shop to unlock your Cyber Monday code">${SHARE_ICON}<span>Share to unlock</span></button>
+        <button type="button" class="cm-banner-copy" hidden>Copy code</button>
+      </div>`;
+    const header = document.querySelector(".site-header");
+    const skip = document.querySelector("a.skip");
+    if (header) header.insertAdjacentElement("beforebegin", banner);
+    else if (skip) skip.insertAdjacentElement("afterend", banner);
+    else document.body.prepend(banner);
+    cmBanner = banner;
+
+    const modal = document.createElement("div");
+    modal.className = "cm-modal";
+    modal.hidden = true;
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "cm-modal-title");
+    modal.innerHTML = `
+      <div class="cm-modal-card">
+        <button type="button" class="cm-modal-close" aria-label="Close">×</button>
+        <h2 id="cm-modal-title">Thanks for sharing the luv!</h2>
+        <p>Your code: <strong class="cm-code"></strong> — 50% off your entire order, today only</p>
+        <button type="button" class="btn btn-gold cm-copy">Copy code</button>
+      </div>`;
+    document.body.appendChild(modal);
+    cmModal = modal;
+
+    banner.querySelector(".cm-banner-copy").addEventListener("click", (e) => {
+      cmCopyCode(e.currentTarget);
+    });
+    modal.querySelector(".cm-copy").addEventListener("click", (e) => {
+      cmCopyCode(e.currentTarget);
+    });
+    modal.querySelector(".cm-modal-close").addEventListener("click", cmCloseModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) cmCloseModal();
+    });
+
+    cmSyncBanner();
+    cmSetBannerHeight();
+    window.addEventListener("resize", cmSetBannerHeight);
+
+    const remain = CM_EXPIRES - Date.now();
+    if (remain > 0 && remain < 48 * 60 * 60 * 1000) {
+      window.setTimeout(() => { if (!cmIsLive()) cmTeardown(); }, remain + 50);
+    }
+  };
+
+  cmInit();
+
   /* Share: Web Share API on supporting devices; clipboard + menu otherwise */
   const shareMenu = document.createElement("div");
   shareMenu.className = "share-menu";
@@ -279,6 +435,8 @@
         try {
           await navigator.share({ title: data.title, text: data.title, url: data.url });
           closeShareMenu();
+          cmReturnFocus = btn;
+          onShareSuccess();
           return;
         } catch (err) {
           if (err && err.name === "AbortError") return;
@@ -297,16 +455,25 @@
     if (!shareTrigger) return;
     const { url } = payloadFrom(shareTrigger);
     if (await copyLink(url)) showCopied();
+    cmReturnFocus = shareTrigger;
+    onShareSuccess();
   });
 
   shareMenu.querySelectorAll("[data-share-net]").forEach((a) => {
     a.addEventListener("click", () => {
       // Let the navigation happen, then close.
+      cmReturnFocus = shareTrigger;
       setTimeout(closeShareMenu, 0);
+      onShareSuccess();
     });
   });
 
   window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && cmModal && !cmModal.hidden) {
+      e.preventDefault();
+      cmCloseModal();
+      return;
+    }
     if (e.key === "Escape" && !shareMenu.hidden) {
       const trigger = shareTrigger;
       closeShareMenu();
