@@ -46,3 +46,24 @@ full-resolution photographs in `../assets/images/archive/<slug>/`.
 
 Do not remove a slug from `retired_slugs.json` without also deciding whether
 it should return to the live shop.
+
+## Live painting bookings form (`/live-painting/`)
+
+Static page, hand-edited HTML (`live-painting/index.html`); styles `.codex-*` in `assets/css/style.css`; behavior in
+`assets/js/main.js` ("Live Painting Bookings form"). Art assets (Flower of Life, Metatron's cube, star chart,
+constellations, quill) are SVGs in `assets/images/codex/`.
+
+**Delivery today: mailto.** Pressing "Sign & Send" composes an email to theorganicmechanicshop@gmail.com in the
+visitor's own email app. Nothing is stored or sent until the visitor presses Send. Needs no account.
+
+**Optional upgrade to straight-to-inbox (needs a one-time activation):** FormSubmit (formsubmit.co) needs no account,
+but the first submission triggers an email to the studio address with a confirm button. After William clicks it,
+FormSubmit gives a private alias endpoint. Put it in `data-endpoint` on the `<form data-booking-form>` tag, e.g.
+`data-endpoint="https://formsubmit.co/ajax/<alias-from-the-activation-email>"`. The script posts the request there and
+falls back to mailto if it fails. Until `data-endpoint` is set, leave it empty.
+
+## Optional photo slots
+
+`<figure data-optional-photo="/assets/images/about/live-painting.jpg" data-alt="...">` stays hidden until that file
+exists, then shows itself (About page portrait, bookings-page gallery). Files: `live-painting.jpg`,
+`live-painting-2.jpg`, `live-painting-3.jpg` in `assets/images/about/`.

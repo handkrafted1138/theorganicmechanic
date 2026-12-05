@@ -488,3 +488,84 @@
   }, { passive: true });
   window.addEventListener("resize", () => { if (!shareMenu.hidden) closeShareMenu(); });
 })();
+
+/* ===== Optional photo slots: show a <figure data-optional-photo> only if the photo file exists ===== */
+(function () {
+  document.querySelectorAll("[data-optional-photo]").forEach((fig) => {
+    const src = fig.getAttribute("data-optional-photo");
+    const probe = new Image();
+    probe.onload = () => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = fig.getAttribute("data-alt") || "";
+      img.width = probe.naturalWidth;
+      img.height = probe.naturalHeight;
+      img.loading = "lazy";
+      img.decoding = "async";
+      fig.insertBefore(img, fig.firstChild);
+      fig.hidden = false;
+    };
+    probe.src = src;
+  });
+})();
+
+/* ===== Live Painting Bookings form =====
+   Delivery: by default the form composes an email to the studio (mailto) from the visitor's own
+   email app, which needs no account or backend. To deliver straight to the inbox instead, set
+   data-endpoint on the <form> to a FormSubmit AJAX URL once its one-time activation email has been
+   confirmed (see README "Live painting bookings form"). If the endpoint fails, it falls back to mailto. */
+(function () {
+  const form = document.querySelector("[data-booking-form]");
+  if (!form) return;
+  const TO = form.getAttribute("data-to") || "theorganicmechanicshop@gmail.com";
+  const endpoint = (form.getAttribute("data-endpoint") || "").trim();
+  const status = document.getElementById("codex-status");
+  const button = form.querySelector("[data-send]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FIELDS = [
+    ["name", "Your name"],
+    ["event_name", "Event name"],
+    ["event_date", "Date of event"],
+    ["event_place", "Place of event (venue + city)"],
+    ["event_length", "How long the event runs"],
+    ["painting_time", "How long the artist is on deck (live painting time)"],
+    ["email", "Email"],
+    ["phone", "Phone"],
+    ["notes", "Anything else"],
+  ];
+  const say = (html) => { status.innerHTML = html; status.hidden = false; status.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" }); };
+  const openMail = (url) => { const a = document.createElement("a"); a.href = url; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const data = new FormData(form);
+    if ((data.get("_honey") || "").toString() !== "") return; // spam trap
+    const val = (k) => (data.get(k) || "").toString().trim();
+    const lines = FIELDS.map(([k, label]) => `${label}: ${val(k) || "(not given)"}`);
+    const subject = `Live painting booking request: ${val("event_name")} (${val("event_date")})`;
+    const body = `${lines.join("\n")}\n\nSent from theorganicmechanic.shop/live-painting/`;
+    form.classList.add("is-signing");
+    button.disabled = true;
+    await new Promise((r) => setTimeout(r, reduceMotion ? 0 : 850));
+
+    const viaMail = () => {
+      openMail(`mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+      say(`Your email app should now open with your request filled in. <strong>Press Send there to finish.</strong> Nothing is sent until you do. If nothing opened, email <a href="mailto:${TO}">${TO}</a> with the same details.`);
+    };
+    if (endpoint) {
+      try {
+        const payload = { _subject: subject, _replyto: val("email"), _captcha: "false", _template: "table" };
+        FIELDS.forEach(([k, label]) => { payload[label] = val(k) || "(not given)"; });
+        const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error("bad status " + res.status);
+        say("<strong>Your request is signed and sent.</strong> William will reply by email to talk through the details.");
+        form.reset();
+      } catch (err) { viaMail(); }
+    } else {
+      viaMail();
+    }
+    form.classList.remove("is-signing");
+    button.disabled = false;
+  });
+})();
