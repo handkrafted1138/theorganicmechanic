@@ -47,6 +47,17 @@ full-resolution photographs in `../assets/images/archive/<slug>/`.
 Do not remove a slug from `retired_slugs.json` without also deciding whether
 it should return to the live shop.
 
+**Automatic archiving.** Every build also archives any product whose Big Cartel
+status is `sold-out`: its name, description, price, category and photographs are
+saved to `../data/archive_auto.json` and `../assets/images/archive/<slug>/`, it is
+treated as retired (hidden from shop, categories, counts, sitemap; `/product/<slug>/`
+redirects to `/archive/`), and it is listed on `/archive/` after the manual entries.
+If a sold item's Big Cartel description is empty or only "Sold", the last good
+description is kept (stored archive text, else the site's product page text, else
+a built-in override such as the Cherry Blossom Jewelry Box). An auto-archived piece
+that is listed as available again on Big Cartel returns to the shop on the next build.
+Manual entries in `../data/archive.json` are never changed by this.
+
 ## Live painting bookings form (`/live-painting/`)
 
 Static page, hand-edited HTML (`live-painting/index.html`); styles `.codex-*` in `assets/css/style.css`; behavior in

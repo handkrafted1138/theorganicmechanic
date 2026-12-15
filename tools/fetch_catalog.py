@@ -63,7 +63,12 @@ def full_res_url(url: str) -> str:
 
 
 def image_key(url: str) -> str:
+    # Big Cartel image URLs are .../product_images/<asset id>/<filename>, and many
+    # photos of one product share a filename, so the asset id is part of the key.
     path = urlparse(url).path
+    parts = [x for x in path.split("/") if x]
+    if len(parts) >= 2:
+        return parts[-2] + "/" + parts[-1]
     return path.rsplit("/", 1)[-1] or path
 
 

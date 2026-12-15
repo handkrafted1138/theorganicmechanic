@@ -145,15 +145,26 @@ def load_titles() -> dict[str, str]:
 
 
 def load_retired_slugs() -> set[str]:
-    """Slugs hidden from shop listings, counts, and the sitemap."""
-    if not RETIRED_PATH.exists():
-        return set()
-    data = json.loads(RETIRED_PATH.read_text(encoding="utf-8"))
-    if isinstance(data, dict):
-        return set(data.get("slugs") or [])
-    if isinstance(data, list):
-        return set(data)
-    return set()
+    """Slugs hidden from shop listings, counts, and the sitemap.
+
+    Manually retired slugs (tools/retired_slugs.json) plus products archived
+    automatically because they are sold out (data/archive_auto.json).
+    """
+    base: set[str] = set()
+    if RETIRED_PATH.exists():
+        data = json.loads(RETIRED_PATH.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            base = set(data.get("slugs") or [])
+        elif isinstance(data, list):
+            base = set(data)
+    auto_path = SITE / "data" / "archive_auto.json"
+    if auto_path.exists():
+        try:
+            auto = json.loads(auto_path.read_text(encoding="utf-8"))
+            base |= {i["slug"] for i in auto.get("items") or [] if i.get("slug")}
+        except Exception:
+            pass
+    return base
 
 
 def load_products() -> list[dict]:

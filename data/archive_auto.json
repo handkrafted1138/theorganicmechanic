@@ -1,0 +1,391 @@
+{
+  "note": "Sold-out Big Cartel products archived automatically by the daily build.",
+  "items": [
+    {
+      "slug": "narwhal-russ",
+      "name": "Narwhal-russ  available on a commission basis",
+      "display_name": "Narwhal-russ",
+      "description_html": "<p>The Narwhal-russ is number 2 in the animal mash up series. Its acrylic paint and marker on a 12x14 inch canvas. </p><p><br></p>",
+      "description_text": "The Narwhal-russ is number 2 in the animal mash up series. Its acrylic paint and marker on a 12x14 inch canvas.",
+      "category": "Original Paintings",
+      "categories": [
+        {
+          "name": "Original Paintings",
+          "permalink": "original-paintings"
+        }
+      ],
+      "price": 100.0,
+      "price_label": "$100",
+      "status": "sold-out",
+      "source_url": "https://theorganicmechanic.bigcartel.com/product/narwhal-russ",
+      "archived_on": "2026-12-15",
+      "auto": true,
+      "images": [
+        {
+          "file": "01-narwhal-russ.jpg",
+          "path": "/assets/images/archive/narwhal-russ/01-narwhal-russ.jpg",
+          "width": 3000,
+          "height": 4000,
+          "bytes": 2189568,
+          "src": "/assets/images/archive/narwhal-russ/01-narwhal-russ--1200.jpg",
+          "full": "/assets/images/archive/narwhal-russ/01-narwhal-russ.jpg",
+          "webp_srcset": "/assets/images/archive/narwhal-russ/01-narwhal-russ--800.webp 800w, /assets/images/archive/narwhal-russ/01-narwhal-russ--1600.webp 1600w",
+          "avif_srcset": "/assets/images/archive/narwhal-russ/01-narwhal-russ--800.avif 800w, /assets/images/archive/narwhal-russ/01-narwhal-russ--1600.avif 1600w",
+          "variants": {
+            "800": {
+              ".webp": "01-narwhal-russ--800.webp",
+              ".avif": "01-narwhal-russ--800.avif"
+            },
+            "1200": {
+              ".jpg": "01-narwhal-russ--1200.jpg"
+            },
+            "1600": {
+              ".webp": "01-narwhal-russ--1600.webp",
+              ".avif": "01-narwhal-russ--1600.avif"
+            }
+          },
+          "source_key": "https://assets.bigcartel.com/product_images/9e7f3102-eb7a-4189-a5ce-51a5d66e844f/narwhal-russ.jpg"
+        },
+        {
+          "file": "02-narwhal-russ.jpg",
+          "path": "/assets/images/archive/narwhal-russ/02-narwhal-russ.jpg",
+          "width": 2280,
+          "height": 2880,
+          "bytes": 1481853,
+          "src": "/assets/images/archive/narwhal-russ/02-narwhal-russ--1200.jpg",
+          "full": "/assets/images/archive/narwhal-russ/02-narwhal-russ.jpg",
+          "webp_srcset": "/assets/images/archive/narwhal-russ/02-narwhal-russ--800.webp 800w, /assets/images/archive/narwhal-russ/02-narwhal-russ--1600.webp 1600w",
+          "avif_srcset": "/assets/images/archive/narwhal-russ/02-narwhal-russ--800.avif 800w, /assets/images/archive/narwhal-russ/02-narwhal-russ--1600.avif 1600w",
+          "variants": {
+            "800": {
+              ".webp": "02-narwhal-russ--800.webp",
+              ".avif": "02-narwhal-russ--800.avif"
+            },
+            "1200": {
+              ".jpg": "02-narwhal-russ--1200.jpg"
+            },
+            "1600": {
+              ".webp": "02-narwhal-russ--1600.webp",
+              ".avif": "02-narwhal-russ--1600.avif"
+            }
+          },
+          "source_key": "https://assets.bigcartel.com/product_images/cb49d1fe-d0e0-4652-98ec-000170a196c1/narwhal-russ.jpg"
+        },
+        {
+          "file": "03-narwhal-russ.jpg",
+          "path": "/assets/images/archive/narwhal-russ/03-narwhal-russ.jpg",
+          "width": 3000,
+          "height": 4000,
+          "bytes": 1890240,
+          "src": "/assets/images/archive/narwhal-russ/03-narwhal-russ--1200.jpg",
+          "full": "/assets/images/archive/narwhal-russ/03-narwhal-russ.jpg",
+          "webp_srcset": "/assets/images/archive/narwhal-russ/03-narwhal-russ--800.webp 800w, /assets/images/archive/narwhal-russ/03-narwhal-russ--1600.webp 1600w",
+          "avif_srcset": "/assets/images/archive/narwhal-russ/03-narwhal-russ--800.avif 800w, /assets/images/archive/narwhal-russ/03-narwhal-russ--1600.avif 1600w",
+          "variants": {
+            "800": {
+              ".webp": "03-narwhal-russ--800.webp",
+              ".avif": "03-narwhal-russ--800.avif"
+            },
+            "1200": {
+              ".jpg": "03-narwhal-russ--1200.jpg"
+            },
+            "1600": {
+              ".webp": "03-narwhal-russ--1600.webp",
+              ".avif": "03-narwhal-russ--1600.avif"
+            }
+          },
+          "source_key": "https://assets.bigcartel.com/product_images/15875d34-0bc3-4ccc-b1f1-16d44a7001ac/narwhal-russ.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "jewelry-box",
+      "name": "Cherry blossom Jewelry box ",
+      "display_name": "Cherry Blossom Jewelry Box",
+      "description_html": "<p>Cherry Blossom Jewelry Box by William Bowers for the Organic Mechanic.</p>",
+      "description_text": "Cherry Blossom Jewelry Box by William Bowers for the Organic Mechanic.",
+      "category": "Keepsake & Stash Boxes",
+      "categories": [
+        {
+          "name": "Keepsake & Stash Boxes",
+          "permalink": "keepsake-stash-boxes"
+        }
+      ],
+      "price": 250.0,
+      "price_label": "$250",
+      "status": "sold-out",
+      "source_url": "https://theorganicmechanic.bigcartel.com/product/jewelry-box",
+      "archived_on": "2026-12-15",
+      "auto": true,
+      "images": [
+        {
+          "file": "01-20250522_011917.jpg",
+          "path": "/assets/images/archive/jewelry-box/01-20250522_011917.jpg",
+          "width": 3200,
+          "height": 2838,
+          "bytes": 2211097,
+          "src": "/assets/images/archive/jewelry-box/01-20250522_011917--1200.jpg",
+          "full": "/assets/images/archive/jewelry-box/01-20250522_011917.jpg",
+          "webp_srcset": "/assets/images/archive/jewelry-box/01-20250522_011917--800.webp 800w, /assets/images/archive/jewelry-box/01-20250522_011917--1600.webp 1600w",
+          "avif_srcset": "/assets/images/archive/jewelry-box/01-20250522_011917--800.avif 800w, /assets/images/archive/jewelry-box/01-20250522_011917--1600.avif 1600w",
+          "variants": {
+            "800": {
+              ".webp": "01-20250522_011917--800.webp",
+              ".avif": "01-20250522_011917--800.avif"
+            },
+            "1200": {
+              ".jpg": "01-20250522_011917--1200.jpg"
+            },
+            "1600": {
+              ".webp": "01-20250522_011917--1600.webp",
+              ".avif": "01-20250522_011917--1600.avif"
+            }
+          },
+          "source_key": "https://assets.bigcartel.com/product_images/420441018/20250522_011917.jpg"
+        },
+        {
+          "file": "02-20250522_020744.jpg",
+          "path": "/assets/images/archive/jewelry-box/02-20250522_020744.jpg",
+          "width": 3200,
+          "height": 2687,
+          "bytes": 1297947,
+          "src": "/assets/images/archive/jewelry-box/02-20250522_020744--1200.jpg",
+          "full": "/assets/images/archive/jewelry-box/02-20250522_020744.jpg",
+          "webp_srcset": "/assets/images/archive/jewelry-box/02-20250522_020744--800.webp 800w, /assets/images/archive/jewelry-box/02-20250522_020744--1600.webp 1600w",
+          "avif_srcset": "/assets/images/archive/jewelry-box/02-20250522_020744--800.avif 800w, /assets/images/archive/jewelry-box/02-20250522_020744--1600.avif 1600w",
+          "variants": {
+            "800": {
+              ".webp": "02-20250522_020744--800.webp",
+              ".avif": "02-20250522_020744--800.avif"
+            },
+            "1200": {
+              ".jpg": "02-20250522_020744--1200.jpg"
+            },
+            "1600": {
+              ".webp": "02-20250522_020744--1600.webp",
+              ".avif": "02-20250522_020744--1600.avif"
+            }
+          },
+          "source_key": "https://assets.bigcartel.com/product_images/420441042/20250522_020744.jpg"
+        },
+        {
+          "file": "03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box.jpg",
+          "path": "/assets/images/archive/jewelry-box/03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box.jpg",
+          "width": 1000,
+          "height": 887,
+          "bytes": 234560,
+          "src": "/assets/images/archive/jewelry-box/03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box--1000.jpg",
+          "full": "/assets/images/archive/jewelry-box/03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box.jpg",
+          "webp_srcset": "/assets/images/archive/jewelry-box/03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box--800.webp 800w, /assets/images/archive/jewelry-box/03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box--1000.webp 1000w",
+          "avif_srcset": "/assets/images/archive/jewelry-box/03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box--800.avif 800w, /assets/images/archive/jewelry-box/03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box--1000.avif 1000w",
+          "variants": {
+            "800": {
+              ".webp": "03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box--800.webp",
+              ".avif": "03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box--800.avif"
+            },
+            "1000": {
+              ".webp": "03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box--1000.webp",
+              ".avif": "03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box--1000.avif",
+              ".jpg": "03-d680dc43-1fc0-4ad9-901e-5cde788c9c45-jewelry-box--1000.jpg"
+            }
+          },
+          "source_key": "https://assets.bigcartel.com/product_images/d680dc43-1fc0-4ad9-901e-5cde788c9c45/jewelry-box.jpg"
+        },
+        {
+          "file": "04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box.jpg",
+          "path": "/assets/images/archive/jewelry-box/04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box.jpg",
+          "width": 1000,
+          "height": 706,
+          "bytes": 179656,
+          "src": "/assets/images/archive/jewelry-box/04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box--1000.jpg",
+          "full": "/assets/images/archive/jewelry-box/04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box.jpg",
+          "webp_srcset": "/assets/images/archive/jewelry-box/04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box--800.webp 800w, /assets/images/archive/jewelry-box/04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box--1000.webp 1000w",
+          "avif_srcset": "/assets/images/archive/jewelry-box/04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box--800.avif 800w, /assets/images/archive/jewelry-box/04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box--1000.avif 1000w",
+          "variants": {
+            "800": {
+              ".webp": "04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box--800.webp",
+              ".avif": "04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box--800.avif"
+            },
+            "1000": {
+              ".webp": "04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box--1000.webp",
+              ".avif": "04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box--1000.avif",
+              ".jpg": "04-889ef73f-4a48-4cd9-b68a-ecc844ea81f0-jewelry-box--1000.jpg"
+            }
+          },
+          "source_key": "https://assets.bigcartel.com/product_images/889ef73f-4a48-4cd9-b68a-ecc844ea81f0/jewelry-box.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "hot-rod-robot",
+      "name": "Hot rod robot",
+      "display_name": "Hot Rod Robot",
+      "description_html": "<p>This piece is great for multiple reasons. When in the landscape view it depicts a futuristic hot rod getting ready to melt the road. But when its in portrait view you see a care free robot roller skating his troubles away. The original 30 in x 10 in. acrylic on canvas is still available. but only for a short time.</p>",
+      "description_text": "This piece is great for multiple reasons. When in the landscape view it depicts a futuristic hot rod getting ready to melt the road. But when its in portrait view you see a care free robot roller skating his troubles away. The original 30 in x 10 in. acrylic on canvas is still available. but only for a short time.",
+      "category": "Original Paintings",
+      "categories": [
+        {
+          "name": "Original Paintings",
+          "permalink": "original-paintings"
+        }
+      ],
+      "price": 250.0,
+      "price_label": "$250",
+      "status": "sold-out",
+      "source_url": "https://theorganicmechanic.bigcartel.com/product/hot-rod-robot",
+      "archived_on": "2026-12-15",
+      "auto": true,
+      "images": [
+        {
+          "file": "01-20251216_201028.jpg",
+          "path": "/assets/images/archive/hot-rod-robot/01-20251216_201028.jpg",
+          "width": 1132,
+          "height": 3566,
+          "bytes": 1424056,
+          "src": "/assets/images/archive/hot-rod-robot/01-20251216_201028--1132.jpg",
+          "full": "/assets/images/archive/hot-rod-robot/01-20251216_201028.jpg",
+          "webp_srcset": "/assets/images/archive/hot-rod-robot/01-20251216_201028--800.webp 800w, /assets/images/archive/hot-rod-robot/01-20251216_201028--1132.webp 1132w",
+          "avif_srcset": "/assets/images/archive/hot-rod-robot/01-20251216_201028--800.avif 800w, /assets/images/archive/hot-rod-robot/01-20251216_201028--1132.avif 1132w",
+          "variants": {
+            "800": {
+              ".webp": "01-20251216_201028--800.webp",
+              ".avif": "01-20251216_201028--800.avif"
+            },
+            "1132": {
+              ".webp": "01-20251216_201028--1132.webp",
+              ".avif": "01-20251216_201028--1132.avif",
+              ".jpg": "01-20251216_201028--1132.jpg"
+            }
+          },
+          "source_key": "https://assets.bigcartel.com/product_images/419318814/20251216_201028.jpg"
+        },
+        {
+          "file": "02-20260216_135105.jpg",
+          "path": "/assets/images/archive/hot-rod-robot/02-20260216_135105.jpg",
+          "width": 3200,
+          "height": 1034,
+          "bytes": 973669,
+          "src": "/assets/images/archive/hot-rod-robot/02-20260216_135105--1200.jpg",
+          "full": "/assets/images/archive/hot-rod-robot/02-20260216_135105.jpg",
+          "webp_srcset": "/assets/images/archive/hot-rod-robot/02-20260216_135105--800.webp 800w, /assets/images/archive/hot-rod-robot/02-20260216_135105--1600.webp 1600w",
+          "avif_srcset": "/assets/images/archive/hot-rod-robot/02-20260216_135105--800.avif 800w, /assets/images/archive/hot-rod-robot/02-20260216_135105--1600.avif 1600w",
+          "variants": {
+            "800": {
+              ".webp": "02-20260216_135105--800.webp",
+              ".avif": "02-20260216_135105--800.avif"
+            },
+            "1200": {
+              ".jpg": "02-20260216_135105--1200.jpg"
+            },
+            "1600": {
+              ".webp": "02-20260216_135105--1600.webp",
+              ".avif": "02-20260216_135105--1600.avif"
+            }
+          },
+          "source_key": "https://assets.bigcartel.com/product_images/419318820/20260216_135105.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "hand-painted-nebula-tray",
+      "name": "Hand painted Nebula tray available on commission ",
+      "display_name": "Hand-Painted Nebula Tray",
+      "description_html": "<p><strong>Sold!</strong></p><p>but available on a commission basis.</p><p><br/></p><p><strong>Elevate your home decor with this breathtaking, hand-painted cosmic serving tray, sealed in a glass-like polymer resin.</strong> Measuring 16 inches by 11 inches, this functional art piece features an incredibly detailed, deep-space vista. Swirling nebulae in rich blues, vibrant purples, and deep magentas clash with brilliant hand-painted spiral galaxies, glowing starbursts, and a dust-cloud texture that gives the universe a tangible depth.​Crafted with premium acrylics and ink on a sturdy, double-handled tray, the artwork is entirely encased in a thick, ultra-glossy polymer resin. The high-shine finish not only protects the intricate painting but makes the celestial colors pop with incredible intensity. Use it as a hypnotic coffee table centerpiece, a unique vanity organizer, or a serving platter that will completely captivate your guests.</p><h3>​Key Features &amp; Specifications</h3><ul><li>​<strong>Intricate Visionary Art:</strong> 100% hand-painted with layers of acrylic and ink, creating a unique, highly detailed interstellar snapshot.</li><li>​<strong>Functional Handle Design:</strong> Built-in side handles make it effortlessly functional as a serving platter or an easy-to-hang piece of wall art.</li><li>​<strong>Glass-Like Resin Finish:</strong> Sealed with a heavy-duty, glossy polymer resin that provides a smooth, durable, and easy-to-clean protective barrier.</li><li>​<strong>Perfect Dimensions:</strong> Generously sized at <strong>16&quot; x 11&quot;</strong>, offering plenty of surface area for display or utility.</li></ul><p><br/></p>",
+      "description_text": "Sold!but available on a commission basis.Elevate your home decor with this breathtaking, hand-painted cosmic serving tray, sealed in a glass-like polymer resin. Measuring 16 inches by 11 inches, this functional art piece features an incredibly detailed, deep-space vista. Swirling nebulae in rich blues, vibrant purples, and deep magentas clash with brilliant hand-painted spiral galaxies, glowing starbursts, and a dust-cloud texture that gives the universe a tangible depth.​Crafted with premium acrylics and ink on a sturdy, double-handled tray, the artwork is entirely encased in a thick, ultra-glossy polymer resin. The high-shine finish not only protects the intricate painting but makes the celestial colors pop with incredible intensity. Use it as a hypnotic coffee table centerpiece, a unique vanity organizer, or a serving platter that will completely captivate your guests.​Key Features & Specifications​Intricate Visionary Art: 100% hand-painted with layers of acrylic and ink, creating a unique, highly detailed interstellar snapshot.​Functional Handle Design: Built-in side handles make it effortlessly functional as a serving platter or an easy-to-hang piece of wall art.​Glass-Like Resin Finish: Sealed with a heavy-duty, glossy polymer resin that provides a smooth, durable, and easy-to-clean protective barrier.​Perfect Dimensions: Generously sized at 16\" x 11\", offering plenty of surface area for display or utility.",
+      "category": "Resin Art",
+      "categories": [
+        {
+          "name": "Resin Art",
+          "permalink": "resin-art"
+        },
+        {
+          "name": "Art Home Decor",
+          "permalink": "art-home-decor"
+        }
+      ],
+      "price": 250.0,
+      "price_label": "$250",
+      "status": "sold-out",
+      "source_url": "https://theorganicmechanic.bigcartel.com/product/hand-painted-nebula-tray",
+      "archived_on": "2026-12-15",
+      "auto": true,
+      "images": [
+        {
+          "file": "01-hand-painted-nebula-tray.jpg",
+          "path": "/assets/images/archive/hand-painted-nebula-tray/01-hand-painted-nebula-tray.jpg",
+          "width": 2138,
+          "height": 1152,
+          "bytes": 731803,
+          "src": "/assets/images/archive/hand-painted-nebula-tray/01-hand-painted-nebula-tray--1200.jpg",
+          "full": "/assets/images/archive/hand-painted-nebula-tray/01-hand-painted-nebula-tray.jpg",
+          "webp_srcset": "/assets/images/archive/hand-painted-nebula-tray/01-hand-painted-nebula-tray--800.webp 800w, /assets/images/archive/hand-painted-nebula-tray/01-hand-painted-nebula-tray--1600.webp 1600w",
+          "avif_srcset": "/assets/images/archive/hand-painted-nebula-tray/01-hand-painted-nebula-tray--800.avif 800w, /assets/images/archive/hand-painted-nebula-tray/01-hand-painted-nebula-tray--1600.avif 1600w",
+          "variants": {
+            "800": {
+              ".webp": "01-hand-painted-nebula-tray--800.webp",
+              ".avif": "01-hand-painted-nebula-tray--800.avif"
+            },
+            "1200": {
+              ".jpg": "01-hand-painted-nebula-tray--1200.jpg"
+            },
+            "1600": {
+              ".webp": "01-hand-painted-nebula-tray--1600.webp",
+              ".avif": "01-hand-painted-nebula-tray--1600.avif"
+            }
+          },
+          "source_key": "https://assets.bigcartel.com/product_images/1daf5779-7bde-4b32-8579-b35c1c9ed03b/hand-painted-nebula-tray.jpg"
+        },
+        {
+          "file": "02-hand-painted-nebula-tray.jpg",
+          "path": "/assets/images/archive/hand-painted-nebula-tray/02-hand-painted-nebula-tray.jpg",
+          "width": 3200,
+          "height": 1889,
+          "bytes": 1688405,
+          "src": "/assets/images/archive/hand-painted-nebula-tray/02-hand-painted-nebula-tray--1200.jpg",
+          "full": "/assets/images/archive/hand-painted-nebula-tray/02-hand-painted-nebula-tray.jpg",
+          "webp_srcset": "/assets/images/archive/hand-painted-nebula-tray/02-hand-painted-nebula-tray--800.webp 800w, /assets/images/archive/hand-painted-nebula-tray/02-hand-painted-nebula-tray--1600.webp 1600w",
+          "avif_srcset": "/assets/images/archive/hand-painted-nebula-tray/02-hand-painted-nebula-tray--800.avif 800w, /assets/images/archive/hand-painted-nebula-tray/02-hand-painted-nebula-tray--1600.avif 1600w",
+          "variants": {
+            "800": {
+              ".webp": "02-hand-painted-nebula-tray--800.webp",
+              ".avif": "02-hand-painted-nebula-tray--800.avif"
+            },
+            "1200": {
+              ".jpg": "02-hand-painted-nebula-tray--1200.jpg"
+            },
+            "1600": {
+              ".webp": "02-hand-painted-nebula-tray--1600.webp",
+              ".avif": "02-hand-painted-nebula-tray--1600.avif"
+            }
+          },
+          "source_key": "https://assets.bigcartel.com/product_images/21eb3b0a-5421-4ce6-a84f-60f2e5c6c93c/hand-painted-nebula-tray.jpg"
+        },
+        {
+          "file": "03-hand-painted-nebula-tray.jpg",
+          "path": "/assets/images/archive/hand-painted-nebula-tray/03-hand-painted-nebula-tray.jpg",
+          "width": 3200,
+          "height": 2400,
+          "bytes": 1552340,
+          "src": "/assets/images/archive/hand-painted-nebula-tray/03-hand-painted-nebula-tray--1200.jpg",
+          "full": "/assets/images/archive/hand-painted-nebula-tray/03-hand-painted-nebula-tray.jpg",
+          "webp_srcset": "/assets/images/archive/hand-painted-nebula-tray/03-hand-painted-nebula-tray--800.webp 800w, /assets/images/archive/hand-painted-nebula-tray/03-hand-painted-nebula-tray--1600.webp 1600w",
+          "avif_srcset": "/assets/images/archive/hand-painted-nebula-tray/03-hand-painted-nebula-tray--800.avif 800w, /assets/images/archive/hand-painted-nebula-tray/03-hand-painted-nebula-tray--1600.avif 1600w",
+          "variants": {
+            "800": {
+              ".webp": "03-hand-painted-nebula-tray--800.webp",
+              ".avif": "03-hand-painted-nebula-tray--800.avif"
+            },
+            "1200": {
+              ".jpg": "03-hand-painted-nebula-tray--1200.jpg"
+            },
+            "1600": {
+              ".webp": "03-hand-painted-nebula-tray--1600.webp",
+              ".avif": "03-hand-painted-nebula-tray--1600.avif"
+            }
+          },
+          "source_key": "https://assets.bigcartel.com/product_images/f8215a52-e325-44ac-9df8-b88572d765b7/hand-painted-nebula-tray.jpg"
+        }
+      ]
+    }
+  ]
+}

@@ -410,10 +410,13 @@ def generate_catalog(
 
     titles = cat.load_titles()
     catalog_items = cat.load_products()
+    # Sold-out products move to the Past Works Archives automatically.
+    auto_sync = arch.sync_sold_out_archive(catalog_items)
     retired = cat.load_retired_slugs()
     items = [p for p in catalog_items if p.get("permalink") not in retired]
     images: dict[str, list] = {}
-    changed_slugs = set(changed_slugs or []) - retired
+    # Pieces that were auto-archived and are available again need their product page back.
+    changed_slugs = (set(changed_slugs or []) | set(auto_sync.get("restored") or [])) - retired
     for item in items:
         slug = item["permalink"]
         dest = SITE / "product" / slug / "index.html"
@@ -450,6 +453,8 @@ def generate_catalog(
     for dest in arch.write_retired_redirects(jinja):
         written.append(dest)
         print(f"  redirect {dest.parent.name}")
+    for dest in refresh_home_featured(items, titles, images):
+        written.append(dest)
     for slug in refresh_related_on_existing(skipped, items, titles, images):
         written.append(SITE / "product" / slug / "index.html")
     for slug in inject_share_on_product_pages(live_slugs):
@@ -479,3 +484,74 @@ def generate_catalog(
         "removed_redirects": removed,
         "slugs": sorted(live_slugs),
     }
+
+
+def refresh_home_featured(items, titles, images) -> list[Path]:
+    """Homepage 'Featured originals': swap archived/sold pieces for available originals.
+
+    The homepage is otherwise left as-is by the daily sync. Cards that link to a
+    piece no longer in the shop (archived, sold out, or removed) are replaced by
+    the next available original painting not already featured.
+    """
+    path = SITE / "index.html"
+    if not path.exists():
+        return []
+    page = path.read_text(encoding="utf-8")
+    marker = "<h2>Featured originals</h2>"
+    if marker not in page:
+        return []
+    start = page.index(marker)
+    grid_start = page.index('<div class="grid', start)
+    end = page.index("</section>", grid_start)
+    section = page[grid_start:end]
+    by_slug = {p["permalink"]: p for p in items}
+    card_re = re.compile(r'<article class="card">.*?</article>', re.S)
+    cards = card_re.findall(section)
+    if not cards:
+        return []
+
+    def card_slug(card: str) -> str:
+        m = re.search(r'href="/product/([^/"]+)/"', card)
+        return m.group(1) if m else ""
+
+    def ok(s: str) -> bool:
+        return s in by_slug and by_slug[s].get("status") != "sold-out"
+
+    featured = [card_slug(c) for c in cards]
+    if all(ok(s) for s in featured):
+        return []
+    kept = [s for s in featured if ok(s)]
+    pool = [
+        p["permalink"] for p in items
+        if cat.primary_section(p) == "original-paintings"
+        and p.get("status") != "sold-out"
+        and p["permalink"] not in kept
+    ]
+    replacements: dict[int, str | None] = {}
+    for i, slug in enumerate(featured):
+        if ok(slug):
+            continue
+        if not pool:
+            print(f"  home featured: dropped {slug} (no replacement available)")
+            replacements[i] = None
+            continue
+        repl = pool.pop(0)
+        kept.append(repl)
+        replacements[i] = cat.card_html(by_slug[repl], images.get(repl) or [], titles, "(max-width: 700px) 100vw, 46vw", "original-paintings")
+        print(f"  home featured: {slug} -> {repl}")
+    out = []
+    pos = 0
+    for i, m in enumerate(card_re.finditer(section)):
+        out.append(section[pos:m.start()])
+        if i in replacements:
+            if replacements[i] is not None:
+                out.append(replacements[i])
+        else:
+            out.append(m.group(0))
+        pos = m.end()
+    out.append(section[pos:])
+    new_section = "".join(out)
+    if new_section != section:
+        path.write_text(page[:grid_start] + new_section + page[end:], encoding="utf-8")
+        return [path]
+    return []
