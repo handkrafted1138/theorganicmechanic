@@ -58,6 +58,21 @@ a built-in override such as the Cherry Blossom Jewelry Box). An auto-archived pi
 that is listed as available again on Big Cartel returns to the shop on the next build.
 Manual entries in `../data/archive.json` are never changed by this.
 
+## Hall of Crowns (`/hall-of-crowns/`)
+
+Gallery of hand-painted hats. Photos live in `../assets/images/hall-of-crowns/`
+(`<id>-400.avif/.webp` grid thumbnails, `<id>-1200.webp` lightbox image) and the list, order and
+sizes are in `../data/hall_of_crowns.json`. Every build calls `hall_of_crowns.render_hall_of_crowns()`
+(from `site_gen.generate_catalog`), which rewrites `hall-of-crowns/index.html` from
+`templates/hall_of_crowns.html`, so the daily sync cannot drop or overwrite the page, and the
+sitemap entry is in `write_sitemap`. Styles: `assets/css/hall-of-crowns.css`; lightbox:
+`assets/js/hall-of-crowns.js`.
+
+To add or replace photos, put the upright originals in `/workspace/organic-mechanic/hoc-src/` and run
+`python3 tools/hall_of_crowns_prep.py` with the system python (needs numpy and opencv). It softens flash
+glare, writes the three image sizes, and keeps any `featured` ranks already in the JSON. Set
+`"featured": 1, 2, ...` on a photo to pin it near the top; everything else is newest first.
+
 ## Live painting bookings form (`/live-painting/`)
 
 Static page, hand-edited HTML (`live-painting/index.html`); styles `.codex-*` in `assets/css/style.css`; behavior in

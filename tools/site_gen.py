@@ -11,6 +11,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import archive as arch
+import hall_of_crowns as hoc
 import catalog as cat
 
 ROOT = Path(__file__).resolve().parent
@@ -360,6 +361,7 @@ def write_sitemap(items):
         urls.append((f"/product/{item['permalink']}/", "0.8"))
     static = [
         "/archive/",
+        "/hall-of-crowns/",
         "/about/", "/commissions/", "/live-painting/", "/faq/", "/contact/",
         "/policies/", "/policies/shipping/", "/policies/returns/",
         "/custom-pet-pillow/",
@@ -450,6 +452,10 @@ def generate_catalog(
     print("  sitemap")
     written.append(arch.render_archive(jinja))
     print("  archive")
+    hoc_page = hoc.render_hall_of_crowns(jinja)
+    if hoc_page:
+        written.append(hoc_page)
+        print("  hall of crowns")
     for dest in arch.write_retired_redirects(jinja):
         written.append(dest)
         print(f"  redirect {dest.parent.name}")
