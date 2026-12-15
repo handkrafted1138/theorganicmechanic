@@ -153,6 +153,19 @@ body::before {
   position: relative;
 }
 .nav a:hover, .nav-btn:hover, .nav a[aria-current="page"] { color: var(--ivory); }
+.nav a, .nav-btn { white-space: nowrap; }
+.header-cta .btn { white-space: nowrap; }
+@media (min-width: 861px) {
+  .nav a, .nav-btn { padding-inline: 0.55rem; letter-spacing: 0.1em; font-size: 0.8rem; }
+}
+@media (min-width: 861px) and (max-width: 1320px) {
+  .nav a, .nav-btn { padding-inline: 0.42rem; letter-spacing: 0.07em; font-size: 0.76rem; }
+  .header-inner { gap: 0.8rem; }
+  .header-cta .btn { white-space: nowrap; padding-inline: 1rem; }
+}
+@media (min-width: 861px) and (max-width: 1100px) {
+  .header-cta .btn { display: none; }
+}
 .nav a[aria-current="page"]::after, .nav a:hover::after {
   content: "";
   position: absolute;

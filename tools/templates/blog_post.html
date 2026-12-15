@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block extra_head %}
+  <meta property="article:published_time" content="{{ published_iso }}">
+  <meta property="article:modified_time" content="{{ updated_iso }}">
+  <meta property="article:author" content="{{ post.author }}">
+  {% for t in post.tags %}<meta property="article:tag" content="{{ t }}">
+  {% endfor %}
+  <link rel="alternate" type="application/rss+xml" title="The Organic Mechanic Blog" href="/blog/feed.xml">
+  <link rel="stylesheet" href="/assets/css/blog.css">
+  {{ generated | safe }}
+{% endblock %}
+{% block main %}
+<article class="blog-post">
+  <header class="wrap blog-post-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">{{ post.title }}</span></nav>
+    {% if post.draft %}<p class="draft-flag" role="note">Draft preview. This post is not published and is hidden from search engines.</p>{% endif %}
+    {% if post.tags %}<p class="blog-tags blog-tags-top">{% for t in post.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+    <h1>{{ post.title }}</h1>
+    <p class="blog-lead">{{ post.description }}</p>
+    <p class="blog-byline">By <a href="/about/" rel="author">{{ post.author }}</a> · <time datetime="{{ published_iso }}">{{ published }}</time>{% if updated %} · Updated <time datetime="{{ updated_iso }}">{{ updated }}</time>{% endif %} · {{ post.read_min }} min read</p>
+  </header>
+
+  <figure class="wrap blog-post-hero">
+    <img src="{{ post.image }}" alt="{{ post.image_alt }}"{% if post.image_size %} width="{{ post.image_size[0] }}" height="{{ post.image_size[1] }}"{% endif %} fetchpriority="high">
+  </figure>
+
+  <div class="wrap blog-post-wrap">
+    {% if post.tldr %}
+    <aside class="blog-tldr" aria-label="Quick answer">
+      <strong>Quick answer</strong>
+      <p>{{ post.tldr }}</p>
+    </aside>
+    {% endif %}
+
+    <div class="blog-body">
+{{ body | safe }}
+    </div>
+
+    <aside class="blog-author">
+      <img src="/assets/images/brand/logo-128.webp" width="72" height="72" alt="">
+      <div>
+        <h2>About the author</h2>
+        <p><strong>{{ post.author }}</strong> is a visionary, psychedelic and fractal artist in Jacksonville, FL, working in acrylic, resin and pyrography as The Organic Mechanic, HandKrafted Productions. He paints live at music festivals and paints hats on commission. <a href="/about/">Read more about William</a>.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="wrap blog-cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Bring the art home</h2>
+    <div class="blog-cta-grid">
+      <a class="blog-cta-card" href="/shop/original-paintings/"><strong>Shop original paintings</strong><span>One-of-a-kind acrylic, resin and pyrography pieces from the studio.</span></a>
+      <a class="blog-cta-card" href="/commissions/"><strong>Commission a piece</strong><span>Hand-painted hats, canvases, wood work and murals, priced by size and scope.</span></a>
+      <a class="blog-cta-card" href="/live-painting/"><strong>Book live painting</strong><span>Have William paint at your festival, venue or event.</span></a>
+    </div>
+  </section>
+
+  {% if related %}
+  <section class="wrap blog-related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep reading</h2>
+    <ul>
+      {% for p in related %}
+      <li><a href="{{ p.url }}">{{ p.title }}</a><span>{{ p.description }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

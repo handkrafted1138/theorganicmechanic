@@ -10,12 +10,14 @@ Default run (what the daily Big Cartel sync should call):
   2. Optimize new/changed product images
   3. Write product pages for new or changed items, refresh shop listings
   4. Re-apply the homepage hero last so a catalog rebuild cannot wipe it
+  5. Build the blog (content/blog/*.md -> blog/, feed, sitemap, llms.txt, nav links)
 
 Usage:
   /workspace/organic-mechanic/venv-site/bin/python /workspace/organic-mechanic/site/tools/build.py
   /workspace/organic-mechanic/venv-site/bin/python /workspace/organic-mechanic/site/tools/build.py --hero-only
   /workspace/organic-mechanic/venv-site/bin/python /workspace/organic-mechanic/site/tools/build.py --no-fetch
   /workspace/organic-mechanic/venv-site/bin/python /workspace/organic-mechanic/site/tools/build.py --rebuild-pages
+  /workspace/organic-mechanic/venv-site/bin/python /workspace/organic-mechanic/site/tools/build.py --blog-only
 """
 
 from __future__ import annotations
@@ -439,11 +441,20 @@ def main() -> int:
     parser.add_argument("--rebuild-pages", action="store_true", help="Rewrite every product and shop page from scrape/ (keeps index.html until the hero step).")
     parser.add_argument("--force", action="store_true", help="Re-encode hero images even if they look up to date.")
     parser.add_argument("--force-images", action="store_true", help="Re-encode product (and, with --force, hero) images even if they look up to date.")
+    parser.add_argument("--blog-only", action="store_true", help="Only rebuild the blog (posts, index, feed, sitemap, llms.txt, nav links); no fetch, no catalog, no hero.")
     parser.add_argument("--variant", default=cfg.LIVE_VARIANT, choices=("hybrid", "sequential"))
     args = parser.parse_args()
 
     if not SITE.exists():
         raise SystemExit(f"site directory not found: {SITE}")
+
+    if args.blog_only:
+        import blog
+        res = blog.build()
+        print(f"Blog: {res['published']} published, {res['held_back']} draft/scheduled posts held back, nav patched on {res['nav_patched']} pages")
+        for e in res["errors"]:
+            print("  BLOG ERROR (post skipped):", e)
+        return 0
 
     report = None
     if not args.hero_only and not args.no_fetch:
@@ -467,6 +478,17 @@ def main() -> int:
         )
 
     apply_hero(force=args.force, variant=args.variant)
+
+    # Blog last: it patches sitemap.xml, llms.txt and the nav of every page,
+    # all of which the steps above may have just rewritten.
+    try:
+        import blog
+        res = blog.build()
+        print(f"Blog: {res['published']} published, {res['held_back']} draft/scheduled posts held back, nav patched on {res['nav_patched']} pages")
+        for e in res["errors"]:
+            print("  BLOG ERROR (post skipped):", e)
+    except Exception as exc:  # never let a bad post break the daily catalog sync
+        print(f"  BLOG BUILD FAILED (catalog sync unaffected): {exc}")
     return 0
 
 

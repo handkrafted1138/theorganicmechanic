@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+<title>The Organic Mechanic Blog</title>
+<link>https://theorganicmechanic.shop/blog/</link>
+<atom:link href="https://theorganicmechanic.shop/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Notes from the studio of William Bowers: visionary and psychedelic art, fractals, live painting at music festivals, hand-painted hats, and what is happening across Florida and Southeast festival culture.</description>
+<language>en-us</language>
+<lastBuildDate>Tue, 15 Dec 2026 14:33:59 +0000</lastBuildDate>
+</channel>
+</rss>
