@@ -522,7 +522,9 @@ def _abs_html(h: str) -> str:
 
 def render_feed(posts: list[dict]) -> str:
     esc = lambda s: htmllib.escape(s, quote=False)
-    now = format_datetime(datetime.now(timezone.utc))
+    # Deterministic (newest post date) so the feed does not change on every build.
+    newest = max((p["updated"] or p["date"] for p in posts), default=date(2026, 12, 15))
+    now = format_datetime(datetime.combine(newest, time(9, 0), tzinfo=timezone.utc))
     out = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">',
