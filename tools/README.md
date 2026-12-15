@@ -78,3 +78,20 @@ falls back to mailto if it fails. Until `data-endpoint` is set, leave it empty.
 `<figure data-optional-photo="/assets/images/about/live-painting.jpg" data-alt="...">` stays hidden until that file
 exists, then shows itself (About page portrait, bookings-page gallery). Files: `live-painting.jpg`,
 `live-painting-2.jpg`, `live-painting-3.jpg` in `assets/images/about/`.
+
+## Design Your Hat (/design-your-hat/)
+
+Static page, hand-edited HTML (`design-your-hat/index.html`). Styles live in `assets/css/hat-builder.css` and the
+behavior in `assets/js/hat-builder.js`, kept separate from style.css/main.js. No dependencies. The build leaves the page
+alone, and `write_sitemap()` in `site_gen.py` lists `/design-your-hat/`, so the daily sync keeps it in the sitemap.
+
+- SVG hat diagram drawn in JS (snapback, trucker, fitted, dad, bucket) with Front/Right/Back/Left/Top/Under views.
+  Panels are keyboard-focusable toggle buttons, and a checkbox list mirrors them.
+- The design is saved in localStorage (`om.hatbuilder.v1`) and shareable via `#design=<base64 json>`. Testing helpers:
+  `?step=2`, `?view=back`, `?select=front-left,brim-top`.
+- **Delivery:** a normal multipart POST to `https://formsubmit.co/theorganicmechanicshop@gmail.com`, so FormSubmit
+  emails the design snapshot (`hat-design.png`, drawn in the browser) and any reference photos as attachments (10 MB
+  total). `_next` brings the visitor back to `/design-your-hat/?sent=1` (thank-you state). The first real submission
+  to that address triggers FormSubmit's one-time activation email, which William has to confirm.
+- Do not test by submitting the live form (it emails William). Stub `HTMLFormElement.prototype.submit` in a headless
+  browser instead.
