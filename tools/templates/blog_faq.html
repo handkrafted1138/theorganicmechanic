@@ -1,0 +1,9 @@
+<section class="blog-faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently asked questions</h2>
+  {% for f in faq %}
+  <div class="blog-faq-item">
+    <h3>{{ f.q }}</h3>
+    <div class="blog-faq-answer">{{ f.a_html | safe }}</div>
+  </div>
+  {% endfor %}
+</section>

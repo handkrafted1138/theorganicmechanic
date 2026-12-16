@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block extra_head %}
+  <link rel="alternate" type="application/rss+xml" title="The Organic Mechanic Blog" href="/blog/feed.xml">
+  <link rel="stylesheet" href="/assets/css/blog.css">
+  {{ generated | safe }}
+{% endblock %}
+{% block main %}
+<section class="page-hero wrap blog-hero">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span></nav>
+  <span class="eyebrow">Studio notes</span>
+  <h1>The Organic Mechanic Blog</h1>
+  <p class="blog-lead">Visionary and psychedelic art, fractals, live painting at music festivals, hand-painted hats, and what is happening across Florida and Southeast festival culture, from the studio of William Bowers in Jacksonville, FL.</p>
+  <p class="blog-feed"><a href="/blog/feed.xml">Subscribe via RSS</a></p>
+</section>
+
+<section class="section" style="padding-top:2rem;">
+  <div class="wrap">
+    {% if posts %}
+    <div class="blog-grid">
+      {% for p in posts %}
+      <article class="card blog-card">
+        <a class="card-link" href="{{ p.url }}" aria-label="{{ p.title }}"></a>
+        <div class="card-media blog-card-media">
+          <img src="{{ p.image }}" alt="{{ p.image_alt }}"{% if p.image_size %} width="{{ p.image_size[0] }}" height="{{ p.image_size[1] }}"{% endif %} loading="{{ 'eager' if loop.first else 'lazy' }}">
+          {% if p.draft or p.scheduled %}<div class="badges"><span class="badge badge-sale">{{ 'Draft preview' if p.draft else 'Scheduled' }}</span></div>{% endif %}
+        </div>
+        <div class="card-body">
+          <span class="card-meta"><time datetime="{{ p.date.isoformat() }}">{{ p.date_label }}</time> · {{ p.read_min }} min read</span>
+          <h2 class="card-title">{{ p.title }}</h2>
+          <p class="blog-card-desc">{{ p.description }}</p>
+          {% if p.tags %}<p class="blog-tags">{% for t in p.tags[:3] %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="blog-empty">
+      <h2>First posts are on the way.</h2>
+      <p>Until then, browse <a href="/shop/original-paintings/">original paintings</a>, see how <a href="/commissions/">commissions</a> work, or <a href="/live-painting/">book live painting</a> for your event.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap blog-cta">
+    <h2>See the work behind the words</h2>
+    <p>Everything here comes out of the studio in Jacksonville, FL: acrylic, resin and pyrography, painted live at festivals and made to order.</p>
+    <p class="blog-cta-actions">
+      <a class="btn btn-gold" href="/shop/original-paintings/">Shop originals</a>
+      <a class="btn btn-ghost" href="/commissions/">Commissions</a>
+      <a class="btn btn-ghost" href="/live-painting/">Live painting</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

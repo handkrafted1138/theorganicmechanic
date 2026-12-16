@@ -78,3 +78,11 @@ falls back to mailto if it fails. Until `data-endpoint` is set, leave it empty.
 `<figure data-optional-photo="/assets/images/about/live-painting.jpg" data-alt="...">` stays hidden until that file
 exists, then shows itself (About page portrait, bookings-page gallery). Files: `live-painting.jpg`,
 `live-painting-2.jpg`, `live-painting-3.jpg` in `assets/images/about/`.
+
+## Blog
+
+Posts live in `../content/blog/*.md` (front matter + Markdown). `tools/blog.py` builds
+`/blog/`, one page per published post, `/blog/feed.xml`, the sitemap and llms.txt entries and
+the Blog nav/footer links; `build.py` runs it as its last step (or alone with `--blog-only`).
+Posts with `draft: true` (or a future date) are not built. See `BLOG_ROUTINE.md` for exactly how to
+add, preview and publish a post.
