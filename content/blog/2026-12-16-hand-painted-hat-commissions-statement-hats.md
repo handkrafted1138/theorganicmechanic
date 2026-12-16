@@ -6,7 +6,7 @@ tags: [hand-painted hats, wearable art, commissions, Jacksonville FL]
 image: /assets/images/hall-of-crowns/669cf8ed29-1200.webp
 image_alt: "A dozen hand-painted snapback hats with psychedelic designs, including a crystal burst, a lion and a green maze pattern, lined up in front of two large paintings"
 tldr: "Fashion writers called 2026 the year of the bold hat. A hand-painted hat commission gets you one that nobody else has: you pick the hat, the panels and the vision, get a quote by email, and most hats are finished in about two weeks from payment."
-draft: true
+draft: false
 ---
 
 If you want a hat nobody else owns, a hand-painted commission is the most direct way to get one. You choose the hat and the panels, describe what it should feel like, and an artist paints it freehand, so the result is a one-off. Fashion writers spent 2026 arguing that bold hats are back, and a painted crown is about as bold and personal as headwear gets.
