@@ -360,7 +360,7 @@ def write_sitemap(items):
         urls.append((f"/product/{item['permalink']}/", "0.8"))
     static = [
         "/archive/",
-        "/about/", "/commissions/", "/live-painting/", "/faq/", "/contact/",
+        "/about/", "/commissions/", "/design-your-hat/", "/live-painting/", "/faq/", "/contact/",
         "/policies/", "/policies/shipping/", "/policies/returns/",
         "/custom-pet-pillow/",
     ]
