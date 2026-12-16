@@ -6,7 +6,7 @@ tags: [visionary art, psychedelic art, live painting, music festivals, Florida]
 image: /assets/images/about/live-painting-2.jpg
 image_alt: "Easels with finished psychedelic paintings set up beside a lit festival stage at night"
 tldr: "Museums from Toronto to San Francisco are showing psychedelic art, two Suwannee-area festivals already have 2027 dates (Amp Jams on February 25-27 and Resonate Suwannee on April 15-17), and live painters keep the art side of festival culture going stage-side."
-draft: true
+draft: false
 ---
 
 At a lot of North Florida music festivals, the art is not decoration. It is part of why people wander away from the main stage. This winter, museums seem to be catching on too. Here is what is happening in visionary and psychedelic art right now, and what is already on the calendar for Florida festivals in 2027.
