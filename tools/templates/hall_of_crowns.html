@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block extra_head %}
+  <link rel="stylesheet" href="/assets/css/hall-of-crowns.css">
+  <link rel="preload" as="image" type="image/avif" href="{{ tiles[0].thumb_avif }}">
+{% endblock %}
+{% block main %}
+<section class="page-hero wrap hoc-hero">
+  <span class="eyebrow">Hand-painted hats</span>
+  <h1>Hall of Crowns.</h1>
+  <p class="hoc-lead">A gallery of hats painted by hand by William Bowers in Jacksonville, FL, one crown at a time.</p>
+</section>
+
+<section class="wrap hoc-intro">
+  <div class="prose">
+    <p>Fractals show up in everything: ferns, lightning, coastlines, the veins in a leaf, the way a pattern repeats itself at every scale. William paints hats the way he paints everything else, looking for the pattern inside the pattern. Tap any hat to see it larger.</p>
+    <p>Want one of your own? Hats are painted on commission, usually about two weeks from payment. Pricing depends on size and what the design involves, so send your idea and any reference images.</p>
+  </div>
+  <div class="hero-actions hoc-actions">
+    <a class="btn btn-gold" href="/commissions/">Commission a hat</a>
+    <a class="btn btn-ghost" href="mailto:{{ email }}?subject=Hat%20commission%20inquiry">Email William</a>
+  </div>
+  <p class="count hoc-count">{{ count }} hand-painted hats</p>
+</section>
+
+<section class="hoc-wrap" aria-label="Gallery of hand-painted hats">
+  <div class="hoc-grid" data-hoc-grid>
+    {% for t in tiles %}
+    <a class="hoc-tile" href="{{ t.full }}" data-i="{{ t.i }}" data-w="{{ t.fw }}" data-h="{{ t.fh }}" style="--ar:{{ t.ar }}" aria-label="View hat {{ t.n }} larger"><picture><source type="image/avif" srcset="{{ t.thumb_avif }}"><img src="{{ t.thumb_webp }}" width="{{ t.tw }}" height="{{ t.th }}" alt="Hand-painted hat {{ t.n }} by William Bowers"{% if t.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async"></picture></a>
+    {% endfor %}
+    <span class="hoc-fill" aria-hidden="true"></span>
+  </div>
+</section>
+
+<section class="section hoc-cta">
+  <div class="wrap hoc-cta-inner">
+    <h2>Your hat could hang here.</h2>
+    <p>Tell William what you have in mind: the hat, the colors, the feeling. Email <a href="mailto:{{ email }}?subject=Hat%20commission%20inquiry">{{ email }}</a> and he will work out a quote with you.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold btn-lg" href="/commissions/">How commissions work</a>
+      <a class="btn btn-ghost btn-lg" href="mailto:{{ email }}?subject=Hat%20commission%20inquiry">Email a hat request</a>
+    </div>
+  </div>
+</section>
+
+<div class="hoc-lightbox" role="dialog" aria-modal="true" aria-label="Hat viewer" aria-hidden="true" hidden>
+  <button class="hoc-close" type="button" aria-label="Close viewer">×</button>
+  <button class="hoc-nav prev" type="button" aria-label="Previous hat">‹</button>
+  <figure class="hoc-stage"><img src="" alt="" decoding="async"></figure>
+  <button class="hoc-nav next" type="button" aria-label="Next hat">›</button>
+  <div class="hoc-bar"><span class="hoc-counter" aria-live="polite"></span><a class="hoc-ask" href="/commissions/">Commission a hat like this</a></div>
+</div>
+<script src="/assets/js/hall-of-crowns.js" defer><\/script>
+{% endblock %}
